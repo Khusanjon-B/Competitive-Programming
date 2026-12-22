@@ -8,5 +8,5 @@ class Solution:
         for x in nums:
             curr += x
             ans += counts.get(curr - k, 0)
-            counts[curr] = counts.get(curr , 0) + 1
-        return ans
+            counts[curr] = counts.get(curr, 0) + 1
+        return ans 
