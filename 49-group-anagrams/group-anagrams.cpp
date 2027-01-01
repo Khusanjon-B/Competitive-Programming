@@ -1,20 +1,22 @@
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        map<vector<int>, vector<string>> mp;
-        vector<vector<string>> ans;
-        for (string& ent : strs) {
-            vector<int> letters(26, 0);
-            for (char& c : ent) {
-                letters[c -'a']++; 
-            }
-            mp[letters].push_back(ent);
+        
+        map<vector<int>, vector<string>> seen;
 
+        for (string s : strs) {
+            vector<int> l(26, 0);
+            for (char c : s) {
+                l[c - 'a']++;
+            }
+            
+            seen[l].push_back(s);
         }
-        for (auto& [key, group] : mp) {
-            ans.push_back(group);
+
+        vector<vector<string>> ans;
+        for (const auto& [k, v] : seen) {
+            ans.push_back(v);
         }
         return ans;
-        
     }
 };
