@@ -3,27 +3,20 @@
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        if (nums.size() == 0) return 0;
-        
-        unordered_set st(nums.begin(), nums.end());
-        int m = 0;
-        for (int n : st) {
+        unordered_set<int> seen(nums.begin(), nums.end());
 
-            if (st.count(n-1)) continue;
-            int curm = 1;
-            int i = 1;
-            while (true) {
-                if (st.count(n + i)) {
-                    curm++;
+        int mx = 0;
+        for (int n : seen) {
+            if (!seen.count(n-1)) {
+                int curr = 1; 
+                int i = 1;
+                while (seen.count(n + i)) {
+                    curr++;
                     i++;
-                } else {
-                    break;
                 }
+                mx = max(mx, curr);
             }
-
-            m = max(m, curm);
-
         }
-        return m;
+        return mx;
     }
 };
