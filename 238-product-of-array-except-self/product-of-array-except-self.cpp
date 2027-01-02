@@ -1,23 +1,19 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        set<int> st;
+        vector<int> ans;
+
+        vector<int> pre(nums.size(), 1);
+        vector<int> suf(nums.size(), 1);
+
         int sz = nums.size();
-        vector<int> pre(sz);
-        vector<int> suf(sz);
-        for (int i = 0; i < sz; i++) {
-            if (i == 0) {
-                pre[i] = 1;
-                suf[sz - i - 1] = 1;
-            } else {
-                pre[i] = pre[i - 1] * nums[i-1];
-                suf[sz - i - 1] = suf[sz-i] * nums[sz-i];
-            }
+        for (int i = 0; i < sz - 1; i++) {
+            pre[i + 1] = pre[i] * nums[i];
+            suf[sz - i - 2] = suf[sz - i - 1] * nums[sz - i - 1];
         }
 
-        vector<int> ans(sz);
         for (int i = 0; i < sz; i++) {
-            ans[i] = pre[i] * suf[i];
+            ans.push_back(pre[i]*suf[i]);
         }
         return ans;
     }
